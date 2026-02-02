@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Valentine 💖</title>
+
+<style>
+body {
+    background: linear-gradient(to bottom right, #ffb6c1, #ffc0cb);
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive;
+    margin-top: 40px;
+    height: 100vh;
+}
+
+h1 {
+    color: white;
+    text-shadow: 2px 2px 5px #ff69b4;
+    font-size: 26px;
+}
+
+button {
+    background-color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    font-size: 17px;
+    margin: 8px;
+    cursor: pointer;
+}
+
+#noBtn {
+    position: fixed;
+}
+
+#result {
+    font-size: 18px;
+    margin-top: 15px;
+    color: white;
+}
+
+.linkBtn {
+    background: #ff69b4;
+    color: white;
+}
+
+/* hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-700px); opacity: 0; }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- background music -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9a9b9f8c9a.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Will you be my Valentine? ❤️</h1>
+
+<button onclick="startAll(); yes()">Yes</button>
+
+<button id="noBtn"
+    onmouseover="moveNo()"
+    ontouchstart="moveNo()">
+    No
+</button>
+
+<p id="result"></p>
+
+<div id="extra" style="display:none">
+
+    <button class="linkBtn" onclick="openInsta()">
+        Open My Instagram
+    </button>
+
+    <button onclick="copyID()">
+        Copy Insta ID
+    </button>
+
+</div>
+
+<script>
+
+function startAll() {
+    // play music after first tap (phone allows after interaction)
+    document.getElementById("music").play();
+}
+
+function yes() {
+    document.getElementById("result").innerHTML =
+    "Aww thank you so much 🥰💖<br>@suyog_stha01";
+
+    document.getElementById("extra").style.display = "block";
+
+    makeHearts();
+}
+
+function openInsta() {
+    window.open("https://instagram.com/suyog_stha01", "_blank");
+}
+
+function copyID() {
+    navigator.clipboard.writeText("suyog_stha01");
+    alert("Insta ID Copied 💖");
+}
+
+function moveNo() {
+    let btn = document.getElementById("noBtn");
+
+    let maxX = window.innerWidth - 90;
+    let maxY = window.innerHeight - 60;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function makeHearts() {
+    for(let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+</script>
+
+</body>
+</html>
